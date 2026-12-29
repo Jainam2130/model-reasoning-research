@@ -4,6 +4,7 @@ Experiments on which reasoning-related outputs a buyer can obtain, how accuratel
 
 ## Latest handoff
 
+- [Forensic audit of prior Carbon extractions & sanctioned Unbound Single-Turn `InSys` Replay method](review/carbon-unbound-cot-audit-2026-12-30/README.md) — deconfounded neural entropy / FDGPT Z / Zero-Carbon Pangram falsification of seeded Carbon loops & 4/5 local Codex runs, plus a verified `thoughtsTokenCount = 0` sanctioned forward-CoT method (`16/16` paired math, `53.9k`-token frontier scaling, `18/18` MVCC+SSI+WAL coding harness, and `3/3` real MuJoCo robotics with live viewer at https://carbon-live-cot-traces.fly.dev/).
 - [Carbon private-reasoning proof and session artifacts](review/carbon-share-2026-12-16/README.md) — final one-page PDF, reference screenshot, public sample evidence and deployment source.
 - [Known-reference benchmark](review/known-reasoning-2026-12-16/README.md) — 26/26 byte-exact published control, fresh alignment tests and the current claim boundary.
 - [Carbon scratchpad agreement review](review/carbon-agreement-2026-12-15/REPORT.md) — same-decision semantic comparison and reviewer records.

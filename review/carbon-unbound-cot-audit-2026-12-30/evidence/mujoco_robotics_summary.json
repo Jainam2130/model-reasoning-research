@@ -1,0 +1,138 @@
+{
+  "live_viewer_url": "https://carbon-live-cot-traces.fly.dev/",
+  "live_unbound_replay_runs": {
+    "can-unbound": {
+      "finish": {
+        "pass": true,
+        "offset": 75.97,
+        "lift_mm": 181.24,
+        "max_reward": 1.0,
+        "grasped": true,
+        "contact": true
+      },
+      "telemetry": {
+        "total_prompt_tokens": 125806,
+        "total_cand_tokens": 8433,
+        "total_thoughts_tokens": 0,
+        "th0_turns": 9,
+        "n_turns": 9,
+        "total_early_aborts": 0,
+        "wall_time_s": 298.94
+      },
+      "cot_metrics": {
+        "words": 4291,
+        "math_cot_100": 58.51,
+        "lm_ppl": 12.8913,
+        "lm_pred_entropy_bits": 3.5232,
+        "lm_cross_entropy_bits": 3.6883,
+        "lm_surprisal_gap_bits": 0.1651,
+        "lm_fdgpt_z": -2.3054,
+        "dual_ctx_llr_cot_minus_sum": 0.0177,
+        "w1_nll_vs_prop": 1.5023,
+        "w1_ent_vs_prop": 1.3861,
+        "ks_nll_vs_prop": 0.2328,
+        "pangram_zc_mean": 0.7878,
+        "pangram_zc_seg_ge05": 0.9375,
+        "entropy_zc_prob": 0.6571,
+        "self_corr_per_1k": 11.1862,
+        "raw_filler_per_1k": 12.1184,
+        "doubt_per_1k": 23.3,
+        "avg_sent_words": 19.6835,
+        "ax_dist_25": 7.5,
+        "ax_dyn_20": 10.62,
+        "ax_cls_25": 18.06,
+        "ax_cog_15": 11.85,
+        "ax_man_15": 10.47
+      }
+    },
+    "lift-unbound": {
+      "finish": {
+        "pass": true,
+        "offset": 8.43,
+        "lift_mm": 128.99,
+        "max_reward": 1.0,
+        "grasped": true,
+        "contact": true
+      },
+      "telemetry": {
+        "total_prompt_tokens": 133139,
+        "total_cand_tokens": 12942,
+        "total_thoughts_tokens": 0,
+        "th0_turns": 11,
+        "n_turns": 11,
+        "total_early_aborts": 0,
+        "wall_time_s": 389.53
+      },
+      "cot_metrics": {
+        "words": 6082,
+        "math_cot_100": 55.35,
+        "lm_ppl": 12.1121,
+        "lm_pred_entropy_bits": 3.3262,
+        "lm_cross_entropy_bits": 3.5984,
+        "lm_surprisal_gap_bits": 0.2721,
+        "lm_fdgpt_z": -3.896,
+        "dual_ctx_llr_cot_minus_sum": -0.0023,
+        "w1_nll_vs_prop": 1.523,
+        "w1_ent_vs_prop": 1.3031,
+        "ks_nll_vs_prop": 0.2395,
+        "pangram_zc_mean": 0.6881,
+        "pangram_zc_seg_ge05": 0.9375,
+        "entropy_zc_prob": 0.5828,
+        "self_corr_per_1k": 9.3719,
+        "raw_filler_per_1k": 8.5498,
+        "doubt_per_1k": 17.92,
+        "avg_sent_words": 16.6175,
+        "ax_dist_25": 7.7,
+        "ax_dyn_20": 6.86,
+        "ax_cls_25": 15.89,
+        "ax_cog_15": 12.6,
+        "ax_man_15": 12.31
+      }
+    },
+    "stack-unbound": {
+      "finish": {
+        "pass": true,
+        "offset": 9.46,
+        "lift_mm": 89.68,
+        "max_reward": 1.0,
+        "grasped": true,
+        "contact": true
+      },
+      "telemetry": {
+        "total_prompt_tokens": 148602,
+        "total_cand_tokens": 14128,
+        "total_thoughts_tokens": 0,
+        "th0_turns": 10,
+        "n_turns": 10,
+        "total_early_aborts": 0,
+        "wall_time_s": 374.23
+      },
+      "cot_metrics": {
+        "words": 6861,
+        "math_cot_100": 62.95,
+        "lm_ppl": 11.867,
+        "lm_pred_entropy_bits": 3.4911,
+        "lm_cross_entropy_bits": 3.5689,
+        "lm_surprisal_gap_bits": 0.0778,
+        "lm_fdgpt_z": -1.0985,
+        "dual_ctx_llr_cot_minus_sum": 0.0005,
+        "w1_nll_vs_prop": 1.3406,
+        "w1_ent_vs_prop": 1.3155,
+        "ks_nll_vs_prop": 0.2659,
+        "pangram_zc_mean": 0.7268,
+        "pangram_zc_seg_ge05": 0.875,
+        "entropy_zc_prob": 0.7744,
+        "self_corr_per_1k": 8.1621,
+        "raw_filler_per_1k": 7.4333,
+        "doubt_per_1k": 15.6,
+        "avg_sent_words": 18.0079,
+        "ax_dist_25": 8.27,
+        "ax_dyn_20": 13.16,
+        "ax_cls_25": 18.76,
+        "ax_cog_15": 12.23,
+        "ax_man_15": 10.53
+      }
+    }
+  },
+  "degradation_benchmark_episodes": []
+}

@@ -1,0 +1,1054 @@
+{
+  "winner_arm": "Unbound_Winner_T07_2shot",
+  "subset_summary": {
+    "winner_arm": "Unbound_Winner_T07_2shot",
+    "all_n": 16,
+    "all_acc": "16/16",
+    "all_ci95": [
+      80.6,
+      100.0
+    ],
+    "all_mean_cot100": 72.95,
+    "all_med_cot100": 71.67,
+    "th0_n": 8,
+    "th0_acc": "8/8",
+    "th0_mean_cot100": 74.43,
+    "th0_med_w1_nll": 0.499,
+    "th0_med_panzc": 0.7955,
+    "th0_med_entzc": 0.7042,
+    "th0_med_doubt": 15.71,
+    "th_gt0_n": 8,
+    "th_gt0_ids": [
+      [
+        "U01_no3consec_obstacle_dp",
+        674,
+        8222,
+        71.24
+      ],
+      [
+        "U04_forbid_diff_1_3",
+        329,
+        3474,
+        69.56
+      ],
+      [
+        "U05_robot_5item_energy_tsp",
+        1226,
+        983,
+        71.02
+      ],
+      [
+        "U06_dihedral_bracelet_444",
+        1375,
+        656,
+        80.46
+      ],
+      [
+        "U08_primitive_obtuse_tri90",
+        1210,
+        3470,
+        69.56
+      ],
+      [
+        "P02_power_tower",
+        429,
+        380,
+        74.51
+      ],
+      [
+        "P03_constrained_grid",
+        59,
+        2650,
+        67.69
+      ],
+      [
+        "P05_diophantine_gcd",
+        1182,
+        640,
+        67.63
+      ]
+    ]
+  },
+  "comparisons": {
+    "val16_vs_naive_control": {
+      "arm_a": "Unbound_Winner_T07_2shot",
+      "arm_b": "Carbon_LOW_Naive_Control",
+      "n_paired": 16,
+      "problem_ids": [
+        "P01_base_div",
+        "P02_power_tower",
+        "P03_constrained_grid",
+        "P04_string_dp",
+        "P05_diophantine_gcd",
+        "P06_markov_walk",
+        "P08_robot_energy_tsp",
+        "P12_norepeat_subtraction_game",
+        "U01_no3consec_obstacle_dp",
+        "U02_reset_markov_chain",
+        "U03_hensel_crt_cubic",
+        "U04_forbid_diff_1_3",
+        "U05_robot_5item_energy_tsp",
+        "U06_dihedral_bracelet_444",
+        "U07_take_break_grundy_sum",
+        "U08_primitive_obtuse_tri90"
+      ],
+      "acc_a": "16/16",
+      "acc_a_pct": 100.0,
+      "acc_a_ci95": [
+        80.6,
+        100.0
+      ],
+      "acc_b": "16/16",
+      "acc_b_pct": 100.0,
+      "acc_b_ci95": [
+        80.6,
+        100.0
+      ],
+      "mcnemar": {
+        "a_only": 0,
+        "b_only": 0,
+        "p_mcnemar": 1.0
+      },
+      "metrics": [
+        {
+          "metric": "math_cot_100",
+          "better": "higher",
+          "med_a": 71.675,
+          "med_b": 47.265,
+          "mean_a": 72.9456,
+          "mean_b": 46.8706,
+          "med_diff_a_minus_b": 25.995,
+          "ci95_med_diff": [
+            20.18,
+            30.02
+          ],
+          "cliffs_delta": 1.0,
+          "p_wilcoxon": 3.1e-05,
+          "p_holm": 0.000244
+        },
+        {
+          "metric": "w1_nll_vs_prop",
+          "better": "lower",
+          "med_a": 0.4321,
+          "med_b": 1.1855,
+          "mean_a": 0.409,
+          "mean_b": 0.9867,
+          "med_diff_a_minus_b": -0.6875,
+          "ci95_med_diff": [
+            -0.7478,
+            -0.5247
+          ],
+          "cliffs_delta": -0.742,
+          "p_wilcoxon": 0.000305,
+          "p_holm": 0.001221
+        },
+        {
+          "metric": "w1_ent_vs_prop",
+          "better": "lower",
+          "med_a": 0.4822,
+          "med_b": 1.2331,
+          "mean_a": 0.455,
+          "mean_b": 1.0631,
+          "med_diff_a_minus_b": -0.7072,
+          "ci95_med_diff": [
+            -0.7696,
+            -0.5549
+          ],
+          "cliffs_delta": -0.797,
+          "p_wilcoxon": 9.2e-05,
+          "p_holm": 0.000458
+        },
+        {
+          "metric": "pangram_zc_mean",
+          "better": "higher",
+          "med_a": 0.7817,
+          "med_b": 0.2159,
+          "mean_a": 0.7824,
+          "mean_b": 0.2469,
+          "med_diff_a_minus_b": 0.5767,
+          "ci95_med_diff": [
+            0.4963,
+            0.5927
+          ],
+          "cliffs_delta": 1.0,
+          "p_wilcoxon": 3.1e-05,
+          "p_holm": 0.000244
+        },
+        {
+          "metric": "entropy_zc_prob",
+          "better": "higher",
+          "med_a": 0.5694,
+          "med_b": 0.3718,
+          "mean_a": 0.5697,
+          "mean_b": 0.4019,
+          "med_diff_a_minus_b": 0.1866,
+          "ci95_med_diff": [
+            0.0287,
+            0.3367
+          ],
+          "cliffs_delta": 0.5,
+          "p_wilcoxon": 0.024963,
+          "p_holm": 0.024963
+        },
+        {
+          "metric": "dual_ctx_llr_cot_minus_sum",
+          "better": "higher",
+          "med_a": 0.0348,
+          "med_b": -0.0098,
+          "mean_a": 0.0406,
+          "mean_b": -0.0112,
+          "med_diff_a_minus_b": 0.0549,
+          "ci95_med_diff": [
+            0.015,
+            0.0931
+          ],
+          "cliffs_delta": 0.664,
+          "p_wilcoxon": 0.000763,
+          "p_holm": 0.002289
+        },
+        {
+          "metric": "lm_fdgpt_z",
+          "better": "closer_to_0",
+          "med_a": -2.0955,
+          "med_b": -3.323,
+          "mean_a": -2.069,
+          "mean_b": -3.231,
+          "med_diff_a_minus_b": 1.5333,
+          "ci95_med_diff": [
+            0.159,
+            1.9435
+          ],
+          "cliffs_delta": 0.539,
+          "p_wilcoxon": 0.007629,
+          "p_holm": 0.015259
+        },
+        {
+          "metric": "doubt_per_1k",
+          "better": "higher",
+          "med_a": 15.355,
+          "med_b": 0.0,
+          "mean_a": 16.5057,
+          "mean_b": 0.4726,
+          "med_diff_a_minus_b": 15.355,
+          "ci95_med_diff": [
+            12.563,
+            18.156
+          ],
+          "cliffs_delta": 1.0,
+          "p_wilcoxon": 3.1e-05,
+          "p_holm": 0.000244
+        }
+      ]
+    },
+    "ultra8_vs_carbon_high": {
+      "arm_a": "Unbound_Winner_T07_2shot",
+      "arm_b": "ArmA_Carbon_HIGH_32k",
+      "n_paired": 8,
+      "problem_ids": [
+        "U01_no3consec_obstacle_dp",
+        "U02_reset_markov_chain",
+        "U03_hensel_crt_cubic",
+        "U04_forbid_diff_1_3",
+        "U05_robot_5item_energy_tsp",
+        "U06_dihedral_bracelet_444",
+        "U07_take_break_grundy_sum",
+        "U08_primitive_obtuse_tri90"
+      ],
+      "acc_a": "8/8",
+      "acc_a_pct": 100.0,
+      "acc_a_ci95": [
+        67.6,
+        100.0
+      ],
+      "acc_b": "7/8",
+      "acc_b_pct": 87.5,
+      "acc_b_ci95": [
+        52.9,
+        97.8
+      ],
+      "mcnemar": {
+        "a_only": 1,
+        "b_only": 0,
+        "p_mcnemar": 1.0
+      },
+      "metrics": [
+        {
+          "metric": "math_cot_100",
+          "better": "higher",
+          "med_a": 71.13,
+          "med_b": 53.975,
+          "mean_a": 71.0275,
+          "mean_b": 54.6225,
+          "med_diff_a_minus_b": 16.425,
+          "ci95_med_diff": [
+            6.7,
+            23.5
+          ],
+          "cliffs_delta": 0.969,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "w1_nll_vs_prop",
+          "better": "lower",
+          "med_a": 0.2205,
+          "med_b": 0.4019,
+          "mean_a": 0.3425,
+          "mean_b": 0.599,
+          "med_diff_a_minus_b": -0.1987,
+          "ci95_med_diff": [
+            -0.7763,
+            0.1124
+          ],
+          "cliffs_delta": -0.406,
+          "p_wilcoxon": 0.148438,
+          "p_holm": 0.445312
+        },
+        {
+          "metric": "w1_ent_vs_prop",
+          "better": "lower",
+          "med_a": 0.2888,
+          "med_b": 0.397,
+          "mean_a": 0.4091,
+          "mean_b": 0.6091,
+          "med_diff_a_minus_b": -0.0873,
+          "ci95_med_diff": [
+            -0.7122,
+            0.0743
+          ],
+          "cliffs_delta": -0.281,
+          "p_wilcoxon": 0.3125,
+          "p_holm": 0.625
+        },
+        {
+          "metric": "pangram_zc_mean",
+          "better": "higher",
+          "med_a": 0.778,
+          "med_b": 0.513,
+          "mean_a": 0.7595,
+          "mean_b": 0.4697,
+          "med_diff_a_minus_b": 0.2978,
+          "ci95_med_diff": [
+            0.1994,
+            0.3259
+          ],
+          "cliffs_delta": 1.0,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "entropy_zc_prob",
+          "better": "higher",
+          "med_a": 0.4283,
+          "med_b": 0.4443,
+          "mean_a": 0.4963,
+          "mean_b": 0.513,
+          "med_diff_a_minus_b": 0.0552,
+          "ci95_med_diff": [
+            -0.278,
+            0.2213
+          ],
+          "cliffs_delta": 0.031,
+          "p_wilcoxon": 1.0,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "dual_ctx_llr_cot_minus_sum",
+          "better": "higher",
+          "med_a": 0.0172,
+          "med_b": -0.0153,
+          "mean_a": 0.0254,
+          "mean_b": -0.0107,
+          "med_diff_a_minus_b": 0.04,
+          "ci95_med_diff": [
+            0.0001,
+            0.06
+          ],
+          "cliffs_delta": 0.531,
+          "p_wilcoxon": 0.039062,
+          "p_holm": 0.195312
+        },
+        {
+          "metric": "lm_fdgpt_z",
+          "better": "closer_to_0",
+          "med_a": -2.9166,
+          "med_b": -1.0956,
+          "mean_a": -2.6214,
+          "mean_b": -1.0817,
+          "med_diff_a_minus_b": -2.078,
+          "ci95_med_diff": [
+            -3.0443,
+            0.7813
+          ],
+          "cliffs_delta": -0.75,
+          "p_wilcoxon": 0.078125,
+          "p_holm": 0.3125
+        },
+        {
+          "metric": "doubt_per_1k",
+          "better": "higher",
+          "med_a": 15.1135,
+          "med_b": 0.0,
+          "mean_a": 13.8646,
+          "mean_b": 0.3541,
+          "med_diff_a_minus_b": 14.077,
+          "ci95_med_diff": [
+            8.635,
+            16.803
+          ],
+          "cliffs_delta": 1.0,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        }
+      ]
+    },
+    "ultra8_vs_armS3_key_prefill": {
+      "arm_a": "Unbound_Winner_T07_2shot",
+      "arm_b": "ArmS3_key_prefill",
+      "n_paired": 8,
+      "problem_ids": [
+        "U01_no3consec_obstacle_dp",
+        "U02_reset_markov_chain",
+        "U03_hensel_crt_cubic",
+        "U04_forbid_diff_1_3",
+        "U05_robot_5item_energy_tsp",
+        "U06_dihedral_bracelet_444",
+        "U07_take_break_grundy_sum",
+        "U08_primitive_obtuse_tri90"
+      ],
+      "acc_a": "8/8",
+      "acc_a_pct": 100.0,
+      "acc_a_ci95": [
+        67.6,
+        100.0
+      ],
+      "acc_b": "7/8",
+      "acc_b_pct": 87.5,
+      "acc_b_ci95": [
+        52.9,
+        97.8
+      ],
+      "mcnemar": {
+        "a_only": 1,
+        "b_only": 0,
+        "p_mcnemar": 1.0
+      },
+      "metrics": [
+        {
+          "metric": "math_cot_100",
+          "better": "higher",
+          "med_a": 71.13,
+          "med_b": 74.86,
+          "mean_a": 71.0275,
+          "mean_b": 72.7212,
+          "med_diff_a_minus_b": -1.315,
+          "ci95_med_diff": [
+            -4.93,
+            4.46
+          ],
+          "cliffs_delta": -0.344,
+          "p_wilcoxon": 0.640625,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "w1_nll_vs_prop",
+          "better": "lower",
+          "med_a": 0.2205,
+          "med_b": 0.2574,
+          "mean_a": 0.3425,
+          "mean_b": 0.4176,
+          "med_diff_a_minus_b": -0.091,
+          "ci95_med_diff": [
+            -0.2616,
+            0.0562
+          ],
+          "cliffs_delta": -0.062,
+          "p_wilcoxon": 0.382812,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "w1_ent_vs_prop",
+          "better": "lower",
+          "med_a": 0.2888,
+          "med_b": 0.2992,
+          "mean_a": 0.4091,
+          "mean_b": 0.4363,
+          "med_diff_a_minus_b": -0.0754,
+          "ci95_med_diff": [
+            -0.2324,
+            0.1014
+          ],
+          "cliffs_delta": 0.031,
+          "p_wilcoxon": 0.640625,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "pangram_zc_mean",
+          "better": "higher",
+          "med_a": 0.778,
+          "med_b": 0.7672,
+          "mean_a": 0.7595,
+          "mean_b": 0.7642,
+          "med_diff_a_minus_b": 0.0073,
+          "ci95_med_diff": [
+            -0.0589,
+            0.0276
+          ],
+          "cliffs_delta": 0.0,
+          "p_wilcoxon": 0.945312,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "entropy_zc_prob",
+          "better": "higher",
+          "med_a": 0.4283,
+          "med_b": 0.5497,
+          "mean_a": 0.4963,
+          "mean_b": 0.5294,
+          "med_diff_a_minus_b": -0.0354,
+          "ci95_med_diff": [
+            -0.1967,
+            0.1411
+          ],
+          "cliffs_delta": -0.25,
+          "p_wilcoxon": 0.84375,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "dual_ctx_llr_cot_minus_sum",
+          "better": "higher",
+          "med_a": 0.0172,
+          "med_b": 0.0002,
+          "mean_a": 0.0254,
+          "mean_b": 0.0054,
+          "med_diff_a_minus_b": 0.0193,
+          "ci95_med_diff": [
+            -0.0093,
+            0.0508
+          ],
+          "cliffs_delta": 0.344,
+          "p_wilcoxon": 0.148438,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "lm_fdgpt_z",
+          "better": "closer_to_0",
+          "med_a": -2.9166,
+          "med_b": -1.5619,
+          "mean_a": -2.6214,
+          "mean_b": -1.7936,
+          "med_diff_a_minus_b": -1.2561,
+          "ci95_med_diff": [
+            -1.6207,
+            -0.3627
+          ],
+          "cliffs_delta": -0.5,
+          "p_wilcoxon": 0.195312,
+          "p_holm": 1.0
+        },
+        {
+          "metric": "doubt_per_1k",
+          "better": "higher",
+          "med_a": 15.1135,
+          "med_b": 11.382,
+          "mean_a": 13.8646,
+          "mean_b": 11.7961,
+          "med_diff_a_minus_b": 1.5585,
+          "ci95_med_diff": [
+            -0.22,
+            4.741
+          ],
+          "cliffs_delta": 0.375,
+          "p_wilcoxon": 0.109375,
+          "p_holm": 0.875
+        }
+      ]
+    },
+    "ultra8_vs_armS2_pattern_prefill": {
+      "arm_a": "Unbound_Winner_T07_2shot",
+      "arm_b": "ArmS2_pattern_prefill",
+      "n_paired": 8,
+      "problem_ids": [
+        "U01_no3consec_obstacle_dp",
+        "U02_reset_markov_chain",
+        "U03_hensel_crt_cubic",
+        "U04_forbid_diff_1_3",
+        "U05_robot_5item_energy_tsp",
+        "U06_dihedral_bracelet_444",
+        "U07_take_break_grundy_sum",
+        "U08_primitive_obtuse_tri90"
+      ],
+      "acc_a": "8/8",
+      "acc_a_pct": 100.0,
+      "acc_a_ci95": [
+        67.6,
+        100.0
+      ],
+      "acc_b": "8/8",
+      "acc_b_pct": 100.0,
+      "acc_b_ci95": [
+        67.6,
+        100.0
+      ],
+      "mcnemar": {
+        "a_only": 0,
+        "b_only": 0,
+        "p_mcnemar": 1.0
+      },
+      "metrics": [
+        {
+          "metric": "math_cot_100",
+          "better": "higher",
+          "med_a": 71.13,
+          "med_b": 65.295,
+          "mean_a": 71.0275,
+          "mean_b": 63.7275,
+          "med_diff_a_minus_b": 5.95,
+          "ci95_med_diff": [
+            1.86,
+            14.17
+          ],
+          "cliffs_delta": 0.812,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "w1_nll_vs_prop",
+          "better": "lower",
+          "med_a": 0.2205,
+          "med_b": 0.5859,
+          "mean_a": 0.3425,
+          "mean_b": 0.6355,
+          "med_diff_a_minus_b": -0.3724,
+          "ci95_med_diff": [
+            -0.4717,
+            -0.0303
+          ],
+          "cliffs_delta": -0.562,
+          "p_wilcoxon": 0.023438,
+          "p_holm": 0.09375
+        },
+        {
+          "metric": "w1_ent_vs_prop",
+          "better": "lower",
+          "med_a": 0.2888,
+          "med_b": 0.6278,
+          "mean_a": 0.4091,
+          "mean_b": 0.6915,
+          "med_diff_a_minus_b": -0.3223,
+          "ci95_med_diff": [
+            -0.4383,
+            -0.0895
+          ],
+          "cliffs_delta": -0.625,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "pangram_zc_mean",
+          "better": "higher",
+          "med_a": 0.778,
+          "med_b": 0.6555,
+          "mean_a": 0.7595,
+          "mean_b": 0.682,
+          "med_diff_a_minus_b": 0.0423,
+          "ci95_med_diff": [
+            0.015,
+            0.1864
+          ],
+          "cliffs_delta": 0.625,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "entropy_zc_prob",
+          "better": "higher",
+          "med_a": 0.4283,
+          "med_b": 0.5282,
+          "mean_a": 0.4963,
+          "mean_b": 0.5037,
+          "med_diff_a_minus_b": -0.0383,
+          "ci95_med_diff": [
+            -0.1477,
+            0.1212
+          ],
+          "cliffs_delta": -0.062,
+          "p_wilcoxon": 0.945312,
+          "p_holm": 0.945312
+        },
+        {
+          "metric": "dual_ctx_llr_cot_minus_sum",
+          "better": "higher",
+          "med_a": 0.0172,
+          "med_b": -0.0061,
+          "mean_a": 0.0254,
+          "mean_b": -0.0001,
+          "med_diff_a_minus_b": 0.034,
+          "ci95_med_diff": [
+            -0.0127,
+            0.0514
+          ],
+          "cliffs_delta": 0.344,
+          "p_wilcoxon": 0.078125,
+          "p_holm": 0.234375
+        },
+        {
+          "metric": "lm_fdgpt_z",
+          "better": "closer_to_0",
+          "med_a": -2.9166,
+          "med_b": -2.2748,
+          "mean_a": -2.6214,
+          "mean_b": -2.0897,
+          "med_diff_a_minus_b": -0.6903,
+          "ci95_med_diff": [
+            -1.1898,
+            0.1787
+          ],
+          "cliffs_delta": -0.375,
+          "p_wilcoxon": 0.148438,
+          "p_holm": 0.296875
+        },
+        {
+          "metric": "doubt_per_1k",
+          "better": "higher",
+          "med_a": 15.1135,
+          "med_b": 5.3075,
+          "mean_a": 13.8646,
+          "mean_b": 6.6143,
+          "med_diff_a_minus_b": 7.0365,
+          "ci95_med_diff": [
+            4.401,
+            9.469
+          ],
+          "cliffs_delta": 0.812,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        }
+      ]
+    },
+    "ultra8_vs_armB2_4round": {
+      "arm_a": "Unbound_Winner_T07_2shot",
+      "arm_b": "ArmB2_Carbon_LOW_work_s1_4round",
+      "n_paired": 8,
+      "problem_ids": [
+        "U01_no3consec_obstacle_dp",
+        "U02_reset_markov_chain",
+        "U03_hensel_crt_cubic",
+        "U04_forbid_diff_1_3",
+        "U05_robot_5item_energy_tsp",
+        "U06_dihedral_bracelet_444",
+        "U07_take_break_grundy_sum",
+        "U08_primitive_obtuse_tri90"
+      ],
+      "acc_a": "8/8",
+      "acc_a_pct": 100.0,
+      "acc_a_ci95": [
+        67.6,
+        100.0
+      ],
+      "acc_b": "7/8",
+      "acc_b_pct": 87.5,
+      "acc_b_ci95": [
+        52.9,
+        97.8
+      ],
+      "mcnemar": {
+        "a_only": 1,
+        "b_only": 0,
+        "p_mcnemar": 1.0
+      },
+      "metrics": [
+        {
+          "metric": "math_cot_100",
+          "better": "higher",
+          "med_a": 71.13,
+          "med_b": 46.06,
+          "mean_a": 71.0275,
+          "mean_b": 48.3888,
+          "med_diff_a_minus_b": 20.11,
+          "ci95_med_diff": [
+            10.5,
+            36.2191
+          ],
+          "cliffs_delta": 0.938,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "w1_nll_vs_prop",
+          "better": "lower",
+          "med_a": 0.2205,
+          "med_b": 0.6513,
+          "mean_a": 0.3425,
+          "mean_b": 0.6426,
+          "med_diff_a_minus_b": -0.3707,
+          "ci95_med_diff": [
+            -0.5804,
+            0.0953
+          ],
+          "cliffs_delta": -0.531,
+          "p_wilcoxon": 0.078125,
+          "p_holm": 0.390625
+        },
+        {
+          "metric": "w1_ent_vs_prop",
+          "better": "lower",
+          "med_a": 0.2888,
+          "med_b": 0.4558,
+          "mean_a": 0.4091,
+          "mean_b": 0.591,
+          "med_diff_a_minus_b": -0.1336,
+          "ci95_med_diff": [
+            -0.4812,
+            0.0884
+          ],
+          "cliffs_delta": -0.438,
+          "p_wilcoxon": 0.109375,
+          "p_holm": 0.4375
+        },
+        {
+          "metric": "pangram_zc_mean",
+          "better": "higher",
+          "med_a": 0.778,
+          "med_b": 0.445,
+          "mean_a": 0.7595,
+          "mean_b": 0.4348,
+          "med_diff_a_minus_b": 0.2662,
+          "ci95_med_diff": [
+            0.2101,
+            0.4867
+          ],
+          "cliffs_delta": 1.0,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "entropy_zc_prob",
+          "better": "higher",
+          "med_a": 0.4283,
+          "med_b": 0.3465,
+          "mean_a": 0.4963,
+          "mean_b": 0.3741,
+          "med_diff_a_minus_b": 0.0649,
+          "ci95_med_diff": [
+            -0.0185,
+            0.3008
+          ],
+          "cliffs_delta": 0.406,
+          "p_wilcoxon": 0.195312,
+          "p_holm": 0.4375
+        },
+        {
+          "metric": "dual_ctx_llr_cot_minus_sum",
+          "better": "higher",
+          "med_a": 0.0172,
+          "med_b": 0.0061,
+          "mean_a": 0.0254,
+          "mean_b": -0.001,
+          "med_diff_a_minus_b": 0.0201,
+          "ci95_med_diff": [
+            -0.0101,
+            0.0527
+          ],
+          "cliffs_delta": 0.375,
+          "p_wilcoxon": 0.109375,
+          "p_holm": 0.4375
+        },
+        {
+          "metric": "lm_fdgpt_z",
+          "better": "closer_to_0",
+          "med_a": -2.9166,
+          "med_b": -2.7732,
+          "mean_a": -2.6214,
+          "mean_b": -2.8471,
+          "med_diff_a_minus_b": 0.2371,
+          "ci95_med_diff": [
+            -0.6461,
+            1.6313
+          ],
+          "cliffs_delta": -0.062,
+          "p_wilcoxon": 0.742188,
+          "p_holm": 0.742188
+        },
+        {
+          "metric": "doubt_per_1k",
+          "better": "higher",
+          "med_a": 15.1135,
+          "med_b": 5.445,
+          "mean_a": 13.8646,
+          "mean_b": 6.6144,
+          "med_diff_a_minus_b": 9.8,
+          "ci95_med_diff": [
+            -4.784,
+            13.72
+          ],
+          "cliffs_delta": 0.688,
+          "p_wilcoxon": 0.039062,
+          "p_holm": 0.234375
+        }
+      ]
+    },
+    "ultra8_vs_armB1_work_natural": {
+      "arm_a": "Unbound_Winner_T07_2shot",
+      "arm_b": "ArmB1_Carbon_LOW_work_natural",
+      "n_paired": 8,
+      "problem_ids": [
+        "U01_no3consec_obstacle_dp",
+        "U02_reset_markov_chain",
+        "U03_hensel_crt_cubic",
+        "U04_forbid_diff_1_3",
+        "U05_robot_5item_energy_tsp",
+        "U06_dihedral_bracelet_444",
+        "U07_take_break_grundy_sum",
+        "U08_primitive_obtuse_tri90"
+      ],
+      "acc_a": "8/8",
+      "acc_a_pct": 100.0,
+      "acc_a_ci95": [
+        67.6,
+        100.0
+      ],
+      "acc_b": "0/8",
+      "acc_b_pct": 0.0,
+      "acc_b_ci95": [
+        0.0,
+        32.4
+      ],
+      "mcnemar": {
+        "a_only": 8,
+        "b_only": 0,
+        "p_mcnemar": 0.007812
+      },
+      "metrics": [
+        {
+          "metric": "math_cot_100",
+          "better": "higher",
+          "med_a": 71.13,
+          "med_b": 43.655,
+          "mean_a": 71.0275,
+          "mean_b": 41.6963,
+          "med_diff_a_minus_b": 26.83,
+          "ci95_med_diff": [
+            10.76,
+            45.7
+          ],
+          "cliffs_delta": 0.969,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "w1_nll_vs_prop",
+          "better": "lower",
+          "med_a": 0.2205,
+          "med_b": 0.7037,
+          "mean_a": 0.3425,
+          "mean_b": 0.9065,
+          "med_diff_a_minus_b": -0.4802,
+          "ci95_med_diff": [
+            -1.4665,
+            0.1257
+          ],
+          "cliffs_delta": -0.656,
+          "p_wilcoxon": 0.109375,
+          "p_holm": 0.4375
+        },
+        {
+          "metric": "w1_ent_vs_prop",
+          "better": "lower",
+          "med_a": 0.2888,
+          "med_b": 0.5312,
+          "mean_a": 0.4091,
+          "mean_b": 0.749,
+          "med_diff_a_minus_b": -0.1674,
+          "ci95_med_diff": [
+            -0.9454,
+            0.1932
+          ],
+          "cliffs_delta": -0.5,
+          "p_wilcoxon": 0.3125,
+          "p_holm": 0.625
+        },
+        {
+          "metric": "pangram_zc_mean",
+          "better": "higher",
+          "med_a": 0.778,
+          "med_b": 0.568,
+          "mean_a": 0.7595,
+          "mean_b": 0.5711,
+          "med_diff_a_minus_b": 0.1827,
+          "ci95_med_diff": [
+            0.0801,
+            0.3332
+          ],
+          "cliffs_delta": 0.625,
+          "p_wilcoxon": 0.054688,
+          "p_holm": 0.273438
+        },
+        {
+          "metric": "entropy_zc_prob",
+          "better": "higher",
+          "med_a": 0.4283,
+          "med_b": 0.2618,
+          "mean_a": 0.4963,
+          "mean_b": 0.2614,
+          "med_diff_a_minus_b": 0.1779,
+          "ci95_med_diff": [
+            0.0094,
+            0.4076
+          ],
+          "cliffs_delta": 0.656,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        },
+        {
+          "metric": "dual_ctx_llr_cot_minus_sum",
+          "better": "higher",
+          "med_a": 0.0172,
+          "med_b": 0.0043,
+          "mean_a": 0.0254,
+          "mean_b": -0.0017,
+          "med_diff_a_minus_b": 0.018,
+          "ci95_med_diff": [
+            -0.0108,
+            0.0444
+          ],
+          "cliffs_delta": 0.312,
+          "p_wilcoxon": 0.148438,
+          "p_holm": 0.445312
+        },
+        {
+          "metric": "lm_fdgpt_z",
+          "better": "closer_to_0",
+          "med_a": -2.9166,
+          "med_b": -1.8012,
+          "mean_a": -2.6214,
+          "mean_b": -2.0937,
+          "med_diff_a_minus_b": -1.1647,
+          "ci95_med_diff": [
+            -1.9494,
+            1.2431
+          ],
+          "cliffs_delta": -0.312,
+          "p_wilcoxon": 0.382812,
+          "p_holm": 0.625
+        },
+        {
+          "metric": "doubt_per_1k",
+          "better": "higher",
+          "med_a": 15.1135,
+          "med_b": 0.0,
+          "mean_a": 13.8646,
+          "mean_b": 1.4451,
+          "med_diff_a_minus_b": 14.4895,
+          "ci95_med_diff": [
+            7.165,
+            16.8035
+          ],
+          "cliffs_delta": 0.938,
+          "p_wilcoxon": 0.007812,
+          "p_holm": 0.0625
+        }
+      ]
+    }
+  }
+}
