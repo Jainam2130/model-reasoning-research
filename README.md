@@ -4,6 +4,7 @@ Experiments on which reasoning-related outputs a buyer can obtain, how accuratel
 
 ## Latest handoff
 
+- [Standalone PanZC / EntZC / Qwen2.5-0.5B & Five-Axis `CoT/100` scoring pipeline](review/panzc-entzc-scoring-pipeline-2027-01-02/README.md) — complete pickle-free inference script, exported classifier weights (`LR_emb`, `MLP_emb`, `LR_tfidf`, `LR_ent`), fitted 20k `char_wb` `(3,5)` TF-IDF vectorizer, pinned Qwen/DeBERTa configs, empirical reference token distributions & 1024-d DeBERTa centroids, plus the `can-unbound` MuJoCo reference episode with exact expected scores (`0.0000` max abs error on MPS `fp16`, verified on CPU `fp32`).
 - [Carbon private-reasoning proof and session artifacts](review/carbon-share-2026-12-16/README.md) — final one-page PDF, reference screenshot, public sample evidence and deployment source.
 - [Known-reference benchmark](review/known-reasoning-2026-12-16/README.md) — 26/26 byte-exact published control, fresh alignment tests and the current claim boundary.
 - [Carbon scratchpad agreement review](review/carbon-agreement-2026-12-15/REPORT.md) — same-decision semantic comparison and reviewer records.

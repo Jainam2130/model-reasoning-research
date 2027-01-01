@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Exact inference pipeline & weights for PanZC, EntZC, Qwen2.5-0.5B neural entropy, and 5-axis CoT/100 used in the live MuJoCo robotics demo (https://carbon-live-cot-traces.fly.dev/).",
+  "build_environment": {
+    "python": "3.14.6",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.8.0",
+    "torch": "2.12.0",
+    "transformers": "5.5.3"
+  },
+  "qwen_scoring_config": {
+    "model_id": "Qwen/Qwen2.5-0.5B",
+    "hf_revision_sha": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "reference_device": "mps",
+    "reference_dtype": "torch.float16",
+    "logits_cast_for_softmax": "torch.float32",
+    "add_special_tokens": false,
+    "score_token_sequence": {
+      "max_tokens": 2048,
+      "window": 512,
+      "stride": 256,
+      "score_start_rule": "1 for pos == 0, else (window - stride) = 256; every token 1..min(len,2048)-1 scored once",
+      "entropy_and_nll_units": "bits (nats / ln(2)); ppl = exp(min(20.0, mean_nll_nats))",
+      "fdgpt_z_formula": "sum(ent_nats - nll_nats) / sqrt(max(1e-8, sum(var_nats))), where var_t = sum_v p_v (log p_v)^2 - (-ent_t)^2",
+      "fdgpt_per_tok_formula": "mean((ent_nats - nll_nats) / sqrt(var_nats))",
+      "var_clamp_min": 1e-08
+    },
+    "extract_token_nll_and_ent": {
+      "max_tokens": 1536,
+      "window": 512,
+      "stride": 256,
+      "short_sequence_fallback": "if len(ids) < 16: return ([3.0], [3.0])",
+      "units": "bits (log2)"
+    },
+    "dual_context_llr": {
+      "body_max_tokens": 256,
+      "cot_prefix_text": "User: Solve the problem carefully.\nAssistant:\n<think>\nOkay, let me think through this step by step.\n",
+      "cot_prefix_token_ids": [
+        1474,
+        25,
+        63284,
+        279,
+        3491,
+        15516,
+        624,
+        71703,
+        510,
+        13708,
+        766,
+        397,
+        32313,
+        11,
+        1077,
+        752,
+        1744,
+        1526,
+        419,
+        3019,
+        553,
+        3019,
+        624
+      ],
+      "sum_prefix_text": "User: Provide a polished, concise final summary of the solution.\nAssistant:\nHere is the final structured summary:\n\n",
+      "sum_prefix_token_ids": [
+        1474,
+        25,
+        39565,
+        264,
+        43361,
+        11,
+        63594,
+        1590,
+        12126,
+        315,
+        279,
+        6291,
+        624,
+        71703,
+        510,
+        8420,
+        374,
+        279,
+        1590,
+        32930,
+        12126,
+        1447
+      ],
+      "formula": "CE_bits(body | sum_prefix) - CE_bits(body | cot_prefix)"
+    }
+  },
+  "deberta_embedding_config": {
+    "model_id": "desklib/ai-text-detector-v1.01",
+    "hf_revision_sha": "5fdea974cd4287c61674951ec78803aa274e2fb7",
+    "backbone_architecture": "DeBERTa-v3-Large (1024 hidden dim)",
+    "weight_loading_rule": "Load model.safetensors, keep keys starting with 'model.' and strip 'model.' prefix into AutoModel.from_config(cfg) with strict=True.",
+    "dtype": "torch.float32",
+    "max_length": 384,
+    "batch_size": 16,
+    "padding": true,
+    "truncation": true,
+    "pooling": "attention-masked mean pooling over last_hidden_state.float(), then per-segment L2 norm: v / (||v||_2 + 1e-12)",
+    "document_embedding_for_centroids": "mean of segment L2-normalized embeddings, re-normalized by (||v||_2 + 1e-12)"
+  },
+  "segmentation_config": {
+    "token_regex": "\\S+",
+    "words_per_seg": 200,
+    "max_segs": 16,
+    "tail_min_words": 25,
+    "downsampling_rule": "if ceil(len(words) / 200) > 16: np.linspace(0, max(0, len(words) - 200), 16, dtype=int)",
+    "stylometric_word_regex": "[A-Za-z0-9_]+(?:['’][A-Za-z0-9_]+)?",
+    "sentence_split_regex": "(?<=[.!?])\\s+|\\n+",
+    "episode_join_rule": "\"\\n\\n\".join(t[\"replay\"] for t in turns if (t.get(\"replay\") or \"\").strip() and not t[\"replay\"].startswith(\"(No visible reasoning\")).strip()",
+    "min_chars_to_score": 30
+  },
+  "panzc_config": {
+    "ensemble_weights": {
+      "lr_emb": 0.5,
+      "mlp_emb": 0.2,
+      "lr_tfidf": 0.3
+    },
+    "doc_aggregation": {
+      "pangram_zc_mean": "mean(p_pan over doc segments)",
+      "pangram_zc_seg_ge05": "mean(p_pan >= 0.5 over doc segments)"
+    },
+    "scaler_sc_e_fit_segments": 1816,
+    "training_segments": {
+      "n_pos_open_weight_normal_cot": 464,
+      "n_neg_open_weight_answer_summary": 219,
+      "pos_subgroups": {
+        "deepseek_v41_normal_cot": 40,
+        "glm53_normal_cot": 101,
+        "minimax_m31_normal_cot": 45,
+        "nemotron30b_normal_cot": 34,
+        "qwen3_1.7b_normal_cot": 244
+      },
+      "neg_subgroups": {
+        "open_weight_final_answer": 208,
+        "open_weight_summary": 11
+      },
+      "sample_weighting": "Inverse subgroup frequency balanced across pos (sum=1) and neg (sum=1), scaled by len(sw)/2; applied to lr_emb and lr_tfidf (not mlp_emb)."
+    },
+    "lr_emb": {
+      "C": 0.5,
+      "max_iter": 1000,
+      "n_iter": [
+        53
+      ]
+    },
+    "mlp_emb": {
+      "hidden_layer_sizes": [
+        128,
+        32
+      ],
+      "activation": "relu",
+      "out_activation": "logistic",
+      "alpha": 1.5,
+      "random_state": 42,
+      "early_stopping": true,
+      "n_iter": 14,
+      "best_validation_score": 1.0
+    },
+    "lr_tfidf": {
+      "C": 1.0,
+      "max_iter": 1000,
+      "n_iter": [
+        14
+      ]
+    }
+  },
+  "entzc_config": {
+    "feature_keys_ordered": [
+      "lm_ppl",
+      "lm_cross_entropy_bits",
+      "lm_pred_entropy_bits",
+      "lm_surprisal_gap_bits",
+      "lm_ce_to_ent_ratio",
+      "lm_nll_std_bits",
+      "lm_nll_iqr_bits",
+      "lm_nll_skew",
+      "lm_nll_autocorr1",
+      "lm_fdgpt_per_tok",
+      "lm_frac_greedy",
+      "lm_frac_top10",
+      "lm_frac_tail_p01",
+      "lm_mean_log_rank",
+      "dual_ctx_llr_cot_minus_sum",
+      "zlib_bpc",
+      "lzma_bpc"
+    ],
+    "scaler_sc_ent_fit_docs": 500,
+    "training_docs": {
+      "n_pos_open_weight_normal_cot": 93,
+      "n_neg_open_weight_answer_summary": 49,
+      "pos_subgroups": {
+        "deepseek_v41_normal_cot": 5,
+        "glm53_normal_cot": 30,
+        "minimax_m31_normal_cot": 6,
+        "nemotron30b_normal_cot": 12,
+        "qwen3_1.7b_normal_cot": 40
+      },
+      "neg_subgroups": {
+        "open_weight_final_answer": 39,
+        "open_weight_summary": 10
+      }
+    },
+    "lr_ent": {
+      "C": 0.5,
+      "max_iter": 1000,
+      "n_iter": [
+        18
+      ],
+      "intercept": -0.22699604,
+      "feature_weights": {
+        "lm_ppl": {
+          "scaler_mean": 34.34330426,
+          "scaler_scale": 36.14099794,
+          "coef": 0.71270477
+        },
+        "lm_cross_entropy_bits": {
+          "scaler_mean": 4.30718052,
+          "scaler_scale": 1.65719256,
+          "coef": 0.0878788
+        },
+        "lm_pred_entropy_bits": {
+          "scaler_mean": 3.97169402,
+          "scaler_scale": 1.42686705,
+          "coef": 0.07750054
+        },
+        "lm_surprisal_gap_bits": {
+          "scaler_mean": 0.3354865,
+          "scaler_scale": 0.4500222,
+          "coef": 0.07788311
+        },
+        "lm_ce_to_ent_ratio": {
+          "scaler_mean": 1.07562765,
+          "scaler_scale": 0.09844019,
+          "coef": -0.26231039
+        },
+        "lm_nll_std_bits": {
+          "scaler_mean": 4.03680639,
+          "scaler_scale": 0.81578395,
+          "coef": -1.04885313
+        },
+        "lm_nll_iqr_bits": {
+          "scaler_mean": 5.43775435,
+          "scaler_scale": 1.99180371,
+          "coef": -0.71318486
+        },
+        "lm_nll_skew": {
+          "scaler_mean": 1.38068387,
+          "scaler_scale": 0.82953965,
+          "coef": -0.97918106
+        },
+        "lm_nll_autocorr1": {
+          "scaler_mean": 0.11214444,
+          "scaler_scale": 0.14647993,
+          "coef": -0.65142354
+        },
+        "lm_fdgpt_per_tok": {
+          "scaler_mean": -0.09625285,
+          "scaler_scale": 0.13066552,
+          "coef": 0.13919459
+        },
+        "lm_frac_greedy": {
+          "scaler_mean": 0.43985415,
+          "scaler_scale": 0.15764068,
+          "coef": -0.45099546
+        },
+        "lm_frac_top10": {
+          "scaler_mean": 0.73003849,
+          "scaler_scale": 0.13792454,
+          "coef": 0.0382931
+        },
+        "lm_frac_tail_p01": {
+          "scaler_mean": 0.25764408,
+          "scaler_scale": 0.12983697,
+          "coef": -0.29266215
+        },
+        "lm_mean_log_rank": {
+          "scaler_mean": 2.32222875,
+          "scaler_scale": 1.06528216,
+          "coef": -0.0345867
+        },
+        "dual_ctx_llr_cot_minus_sum": {
+          "scaler_mean": -0.01186326,
+          "scaler_scale": 0.08103254,
+          "coef": 1.49822472
+        },
+        "zlib_bpc": {
+          "scaler_mean": 3.60698527,
+          "scaler_scale": 1.19230792,
+          "coef": -0.80606889
+        },
+        "lzma_bpc": {
+          "scaler_mean": 4.152104,
+          "scaler_scale": 2.17188421,
+          "coef": -0.23986772
+        }
+      }
+    }
+  },
+  "five_axis_cot_100_config": {
+    "axis_weights": {
+      "ax_dist_25": 25.0,
+      "ax_dyn_20": 20.0,
+      "ax_cls_25": 25.0,
+      "ax_cog_15": 15.0,
+      "ax_man_15": 15.0
+    },
+    "formulas": {
+      "s_dist": "exp(-(0.5 * w1_nll_vs_prop + 0.5 * w1_ent_vs_prop) / 1.2)",
+      "s_dyn": "0.45 * exp(-abs(lm_fdgpt_z) / 3.0) + 0.30 * exp(-abs(lm_surprisal_gap_bits) / 0.25) + 0.25 * sigmoid(40.0 * dual_ctx_llr_cot_minus_sum)",
+      "s_cls": "0.50 * pangram_zc_mean + 0.50 * entropy_zc_prob",
+      "s_cog": "0.65 * min(1.0, (self_corr_per_1k + raw_filler_per_1k) / 8.0) + 0.35 * exp(-abs(avg_sent_words - 10.5) / 10.0)",
+      "s_man": "clip((max(cos_g3, cos_openai, cos_anthropic, cos_qwen3) - max(cos_ctrl_ans, cos_ctrl_carbon_sum) + 0.10) / 0.30, 0.0, 1.0)",
+      "total": "100 * (0.25*s_dist + 0.20*s_dyn + 0.25*s_cls + 0.15*s_cog + 0.15*s_man)"
+    },
+    "pre_scoring_rounding_note": "In score_site_traces.py, w1_nll_vs_prop, w1_ent_vs_prop, pangram_zc_mean, entropy_zc_prob, and cos_to_* are rounded to 4 decimals before compute_math_cot_score_100(d); lm_fdgpt_z, lm_surprisal_gap_bits, dual_ctx_llr_cot_minus_sum, self_corr_per_1k, raw_filler_per_1k, and avg_sent_words remain full float64 during compute_math_cot_score_100(d)."
+  },
+  "verification_numpy_vs_sklearn_max_abs_err": {
+    "lr_emb": 6.938893903907228e-18,
+    "mlp_emb": 2.7755575615628914e-17,
+    "tfidf_matrix": 1.249000902703301e-16,
+    "lr_tfidf": 5.551115123125783e-16,
+    "lr_ent": 1.1102230246251565e-16
+  }
+}
